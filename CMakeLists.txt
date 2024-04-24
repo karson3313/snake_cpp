@@ -1,6 +1,14 @@
 cmake_minimum_required(VERSION 3.26)
 project(snake)
 
+add_compile_options(-Wall)
+
 set(CMAKE_CXX_STANDARD 17)
 
-add_executable(snake main.cpp)
+add_executable(snake main.cpp
+        Model.cpp
+        Model.h
+        View.cpp
+        View.h
+        Controller.cpp
+        Controller.h)
