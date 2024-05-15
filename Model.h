@@ -8,19 +8,26 @@
 
 enum SnakeDirection  { LEFT, RIGHT, UP, DOWN };
 
-struct Position{
+struct SnakePosition{
     int row;
     int col;
 };
 
 struct Snake{
     int length;
+    int size;
     int speed;
     SnakeDirection direction;
-    std::vector <Position>;
+    std::vector <SnakePosition> position;
 };
 
 class Model {
+    Snake snake;
+    SnakePosition pos;
+
+public:
+    Model(Snake snake, SnakePosition pos);
+    void move(SnakeDirection direction);
 
 };
 
