@@ -1,11 +1,11 @@
+#include <iostream>
 #include <SFML/Graphics.hpp>
 #include "Model.h"
 #include "Controller.h"
 
 void createWindow(sf::RenderWindow& window, sf::Vector2f screen_size){
     Snake s;
-    SnakePosition p{};
-    Model model(s,p);
+    Model model(s);
     View view(model, screen_size);
     while (window.isOpen())
     {

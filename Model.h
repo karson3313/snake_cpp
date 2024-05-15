@@ -17,12 +17,13 @@ struct Snake{
 };
 
 class Model {
-    Snake snake;
+    Snake &snake;
 public:
-    Model(Snake snake);
+    explicit Model(Snake &s);
     void move(SnakeDirection direction);
     int getLength() const;
     int getSize() const;
+    std::vector<sf::Vector2i> getPosition();
 };
 
 

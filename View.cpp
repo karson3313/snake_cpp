@@ -20,10 +20,14 @@ void View::draw(sf::RenderWindow& window)
 {
     window.clear(sf::Color::Black);
     window.draw(tab);
-
     sf::CircleShape circle(model.getSize());
     circle.setFillColor(sf::Color(100, 250, 50));
-    circle.setPosition(offset_x, offset_y);
-    window.draw(circle);
+    std::vector<sf::Vector2i> pos = model.getPosition();
+    for(int x = offset_x; x <= offset_x + model.getLength() * model.getSize(); x+=model.getSize()){
+        circle.setPosition(x, screen_size.y/2 - model.getSize()/2);
+        window.draw(circle);
+    }
+
+
 
 }
