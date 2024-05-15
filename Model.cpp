@@ -1,19 +1,24 @@
 #include "Model.h"
 
-Model::Model(Snake snake, SnakePosition pos){
+Model::Model(Snake snake){
     snake.length = 4;
-    snake.size = 40;
+    snake.size = 20;
     snake.speed = 1;
     snake.direction = RIGHT;
     snake.position.resize(6);
-    pos.row = 400;
-    for(int c = 0; c <= snake.length * snake.size; ++c){
-        pos.col = c;
-        snake.position.push_back(pos);
-    }
+
+
 };
 
 void Model::move(SnakeDirection direction) {
-    auto head = snake.position.begin();
+
     
+}
+
+int Model::getSize() const {
+    return snake.size;
+}
+
+int Model::getLength() const {
+    return snake.length;
 }

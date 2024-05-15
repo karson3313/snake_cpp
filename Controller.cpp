@@ -1,5 +1,11 @@
-//
-// Created by c on 4/24/24.
-//
-
 #include "Controller.h"
+
+Controller::Controller(Model &m, View &v, sf::Event &e) : model(m), view(v), event(e)
+{
+
+}
+
+void Controller::play()
+{
+
+}

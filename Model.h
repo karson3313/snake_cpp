@@ -5,30 +5,24 @@
 #ifndef SNAKE_MODEL_H
 #define SNAKE_MODEL_H
 #include <vector>
+#include <SFML/System/Vector2.hpp>
 
 enum SnakeDirection  { LEFT, RIGHT, UP, DOWN };
-
-struct SnakePosition{
-    int row;
-    int col;
-};
-
 struct Snake{
     int length;
     int size;
     int speed;
     SnakeDirection direction;
-    std::vector <SnakePosition> position;
+    std::vector <sf::Vector2i> position;
 };
 
 class Model {
     Snake snake;
-    SnakePosition pos;
-
 public:
-    Model(Snake snake, SnakePosition pos);
+    Model(Snake snake);
     void move(SnakeDirection direction);
-
+    int getLength() const;
+    int getSize() const;
 };
 
 
