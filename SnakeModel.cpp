@@ -2,11 +2,11 @@
 #include <iostream>
 #include <random>
 
-SnakeModel::SnakeModel(sf::Vector2i &ssize): screen_size(ssize)
+SnakeModel::SnakeModel(sf::Vector2i &ssize, int l, int s): screen_size(ssize)
 {
-    length = 5;
+    length = l;
     size = 40;
-    speed = 200;
+    speed = s;
     direction = RIGHT;
     state = ALIVE;
     food_eaten = 1;
@@ -143,6 +143,11 @@ std::vector<sf::Vector2i> SnakeModel::getPosition() const
 SnakeState SnakeModel::getState() const
 {
     return state;
+}
+
+SnakeDirection SnakeModel::getDirection() const
+{
+    return direction;
 }
 
 int SnakeModel::getSpeed() const

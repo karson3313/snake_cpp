@@ -10,6 +10,9 @@ sf::Vector2i &screen_size;
 sf::RectangleShape back;
 sf::Texture background, head, body, body2, apple;
 int offset_x, offset_y;
+sf::Text text;
+sf::Font font;
+
 
 public:
     SnakeView(SnakeModel &m, sf::Vector2i &ssize);

@@ -20,18 +20,19 @@ class SnakeModel {
     bool isCollision(int x, int y);
     bool isOpposite(SnakeDirection dir);
     void placeFood();
+    bool ateFood (int x, int y);
 public:
-    explicit SnakeModel(sf::Vector2i &ssize);
+    explicit SnakeModel(sf::Vector2i &ssize, int l, int s);
     void debug_display();
     void update();
     void turn (SnakeDirection dir);
-    bool ateFood (int x, int y);
     [[nodiscard]] int getLength() const;
     [[nodiscard]] int getSize() const;
     [[nodiscard]] int getSpeed() const;
     [[nodiscard]] std::vector<sf::Vector2i> getPosition() const;
     [[nodiscard]] sf::Vector2i getFoodPosition() const;
     [[nodiscard]] SnakeState getState() const;
+    [[nodiscard]] SnakeDirection getDirection() const;
 };
 
 

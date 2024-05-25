@@ -27,7 +27,7 @@ void testSnake(SnakeModel &model)
 
 void testClock(sf::Vector2i &screen_size)
 {
-    SnakeModel model(screen_size);
+    SnakeModel model(screen_size, 4, 200);
     sf::Clock clock;
     sf::Time time;
     while(model.getState() == ALIVE){
@@ -41,8 +41,8 @@ void testClock(sf::Vector2i &screen_size)
     }
 }
 
-void createWindow(sf::RenderWindow& window, sf::Vector2i screen_size){
-    SnakeModel model(screen_size);
+void createGame(sf::RenderWindow& window, sf::Vector2i screen_size, int l, int s){
+    SnakeModel model(screen_size, l, s);
     SnakeView view(model, screen_size);
     sf::Clock clock;
     sf::Time time;
@@ -54,11 +54,6 @@ void createWindow(sf::RenderWindow& window, sf::Vector2i screen_size){
         {
             if (event.type == sf::Event::Closed)
                 window.close();
-            else if (event.type == sf::Event::KeyPressed) {
-
-                if (event.key.code == sf::Keyboard::Enter)
-                    createWindow(window, screen_size);
-            }
             controller.play();
         }
         if(model.getState() == ALIVE){
@@ -71,15 +66,50 @@ void createWindow(sf::RenderWindow& window, sf::Vector2i screen_size){
             }
         }
     }
+
+}
+
+void createWindow(){
+    sf::Vector2i screen_size {1000, 700};
+    sf::RenderWindow window(sf::VideoMode(screen_size.x, screen_size.y), "Grafika w C++/SFML");
+    window.setVerticalSyncEnabled(false);
+    window.setFramerateLimit(30);
+    sf::RectangleShape st;
+    sf::Texture start;
+    st.setSize(sf::Vector2f(float(screen_size.x), float(screen_size.y)));
+    start.loadFromFile("../start.png"); //source: Canva.com
+    st.setTexture(&start);
+    window.draw(st);
+    window.display();
+    while (window.isOpen())
+    {
+        sf::Event event{};
+        while (window.pollEvent(event)) {
+            if (event.type == sf::Event::Closed)
+                window.close();
+            if (event.type == sf::Event::MouseButtonPressed) {
+                if (event.mouseButton.x >= 160 && event.mouseButton.x <= 350 && event.mouseButton.y >= 320 &&
+                    event.mouseButton.y <= 400) {
+                    createGame(window, screen_size, 4, 200);
+                }
+                else if (event.mouseButton.x >= 410 && event.mouseButton.x <= 620 && event.mouseButton.y >= 320 &&
+                         event.mouseButton.y <= 400) {
+                    createGame(window, screen_size, 6, 150);
+                }
+                else if (event.mouseButton.x >= 690 && event.mouseButton.x <= 880 && event.mouseButton.y >= 320 &&
+                         event.mouseButton.y <= 400) {
+                    createGame(window, screen_size, 8, 100);
+                }
+            }
+        }
+
+    }
 }
 
 int main()
 {
-   sf::Vector2i screen_size {1000, 800};
-    sf::RenderWindow window(sf::VideoMode(screen_size.x, screen_size.y), "Grafika w C++/SFML");
-    window.setVerticalSyncEnabled(false);
-    window.setFramerateLimit(30);
-    createWindow(window, screen_size);
+    createWindow();
+
 //    SnakeModel model(screen_size);
 //    testSnake(model);
     //testClock(screen_size);

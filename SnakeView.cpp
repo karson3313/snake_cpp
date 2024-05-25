@@ -5,7 +5,6 @@ SnakeView::SnakeView(SnakeModel &m, sf::Vector2i &ssize) : model(m), screen_size
     offset_x = screen_size.x/10;
     offset_y = screen_size.y/10;
     back.setSize(sf::Vector2f(float(screen_size.x - 2*offset_x), float(screen_size.y - 2*offset_y)));
-    //back.setFillColor(sf::Color(100, 0, 150));
     back.setPosition(float(offset_x),float(offset_y));
     background.loadFromFile("../snake_back.png"); //source: Canva.com
     back.setTexture(&background);
