@@ -4,6 +4,7 @@
 #include <SFML/Graphics.hpp>
 #include "SnakeModel.h"
 #include "SnakeController.h"
+#include <fstream>
 
 void testSnake(SnakeModel &model)
 {
@@ -46,6 +47,16 @@ void createGame(sf::RenderWindow& window, sf::Vector2i screen_size, int l, int s
     SnakeView view(model, screen_size);
     sf::Clock clock;
     sf::Time time;
+    std::vector <sf::Vector2f> scores;
+    float length, time_score;
+    std::ifstream read("scores.txt");
+    if(read.is_open()){
+        while(read>>length>>time_score){
+            scores.emplace_back(length, time_score);
+            //std::cout << length << " " << time_score << std::endl;
+        }
+        read.close();
+    }
     while (window.isOpen())
     {
         sf::Event event{};
@@ -65,9 +76,29 @@ void createGame(sf::RenderWindow& window, sf::Vector2i screen_size, int l, int s
                 model.update();
             }
         }
+        else if (model.getState() == DEAD){
+            window.clear();
+            view.drawEnd(window, scores, time);
+            window.display();
+        }
+    }
+    if (model.getState() == DEAD){
+            scores.emplace_back(model.getFoodEaten(), time.asSeconds());
+            std::sort(scores.begin(), scores.end(), [](auto &left, auto &right) { // source:https://forum.operiada.pl/question/909/jak-posortowac-wektor-par-na-podstawie-drugiego-elementu-pary
+                if(left.x==right.x)
+                    return left.y < right.y;
+                return left.x > right.x;
+            });
+            scores.pop_back();
+        std::ofstream save("scores.txt", std::ios_base::trunc);
+        for(int i = 0; i < 10; ++i ){
+            save << scores[i].x << " " << scores[i].y << std::endl;
+        }
+        save.close();
     }
 
 }
+
 
 void createWindow(){
     sf::Vector2i screen_size {1000, 700};

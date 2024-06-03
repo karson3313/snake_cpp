@@ -29,6 +29,7 @@ public:
     [[nodiscard]] int getLength() const;
     [[nodiscard]] int getSize() const;
     [[nodiscard]] int getSpeed() const;
+    [[nodiscard]] int getFoodEaten() const;
     [[nodiscard]] std::vector<sf::Vector2i> getPosition() const;
     [[nodiscard]] sf::Vector2i getFoodPosition() const;
     [[nodiscard]] SnakeState getState() const;

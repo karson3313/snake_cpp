@@ -8,20 +8,26 @@ SnakeView::SnakeView(SnakeModel &m, sf::Vector2i &ssize) : model(m), screen_size
     back.setPosition(float(offset_x),float(offset_y));
     background.loadFromFile("../snake_back.png"); //source: Canva.com
     back.setTexture(&background);
+    back_end.setSize(sf::Vector2f(float(screen_size.x), float(screen_size.y)));
+    background_end.loadFromFile("../snake_back_end.png"); //source: Canva.com
+    back_end.setTexture(&background_end);
     head.loadFromFile("../snake_head.png"); //source: Canva.com
     body.loadFromFile("../snake_body.png"); //source: Canva.com
     body2.loadFromFile("../snake_body2.png"); //source: Canva.com
     apple.loadFromFile("../apple.png"); //source: Canva.com
-
+    font.loadFromFile("../FontsFree-Net-IntroRustG-Base2Line.ttf"); //source: https://fontsfree.net/intro-rust-g-base-2-line-font-download.html
+    text.setFont(font);
+    text.setCharacterSize(model.getSize()/2);
+    text.setFillColor(sf::Color::Black);
 }
 
 void SnakeView::draw(sf::RenderWindow& window)
 {
     window.draw(back);
-    sf::CircleShape circle(float(model.getSize())/2);
+    sf::CircleShape circle(float(model.getSize()) / 2);
     std::vector<sf::Vector2i> pos = model.getPosition();
-    for(int i = 0; i < model.getLength(); ++i){
-        if(i == model.getLength()-1)
+    for (int i = 0; i < model.getLength(); ++i) {
+        if (i == model.getLength() - 1)
             circle.setTexture(&head);
         else if (i % 2 == 0)
             circle.setTexture(&body);
@@ -33,4 +39,22 @@ void SnakeView::draw(sf::RenderWindow& window)
     circle.setTexture(&apple);
     circle.setPosition(float(model.getFoodPosition().x), float(model.getFoodPosition().y));
     window.draw(circle);
+}
+
+void SnakeView::drawEnd(sf::RenderWindow &window, std::vector<sf::Vector2f> &scores, sf::Time &time) {
+    window.draw(back_end);
+    text.setString("Eaten apples: " + std::to_string(int(model.getFoodEaten())));
+    text.setPosition((screen_size.x - text.getLocalBounds().width) / 3 + model.getSize()/2, model.getSize()*3.5);
+    window.draw(text);
+    text.setString("Time: " + std::to_string(time.asSeconds()) + " seconds");
+    text.setPosition((screen_size.x - text.getLocalBounds().width) * 2 / 3, model.getSize()*3.5);
+    window.draw(text);
+    for(int temp = 0; temp < 10; temp++){
+        text.setString(std::to_string(int(scores[temp].x)));
+        text.setPosition((screen_size.x - text.getLocalBounds().width) / 3 + model.getSize()/2, model.getSize() * (temp + 7));
+        window.draw(text);
+        text.setString(std::to_string(scores[temp].y));
+        text.setPosition((screen_size.x - text.getLocalBounds().width) * 2 / 3, model.getSize() * (temp + 7));
+        window.draw(text);
+    }
 }

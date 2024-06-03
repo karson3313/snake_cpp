@@ -9,7 +9,7 @@ SnakeModel::SnakeModel(sf::Vector2i &ssize, int l, int s): screen_size(ssize)
     speed = s;
     direction = RIGHT;
     state = ALIVE;
-    food_eaten = 1;
+    food_eaten = 0;
     directionChanged = false;
     for(int temp = screen_size.x/10; temp < screen_size.x/10 + length * size; temp+=size)
         position.emplace_back(temp, screen_size.y/2);
@@ -118,8 +118,8 @@ bool SnakeModel::ateFood(int x, int y){
     if (x == has_food.x && y == has_food.y) {
         food_eaten++;
         placeFood();
-        if(food_eaten % 2 == 0 && speed>=10)
-            speed-=10;
+        if (food_eaten > 0 && food_eaten % 2 == 0 && speed >= 10)
+            speed -= 10;
         return true;
     }
     return false;
@@ -158,4 +158,9 @@ int SnakeModel::getSpeed() const
 sf::Vector2i SnakeModel::getFoodPosition() const
 {
     return has_food;
+}
+
+int SnakeModel::getFoodEaten() const
+{
+    return food_eaten;
 }
