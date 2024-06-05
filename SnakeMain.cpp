@@ -35,7 +35,7 @@ void testClock(sf::Vector2i &screen_size)
         time = clock.getElapsedTime();
         if(time.asMilliseconds() >= model.getSpeed()) {
             std::cout << time.asMilliseconds() << std::endl;
-            model.debug_display();
+            //model.debug_display();
             model.update();
             clock.restart();
         }
@@ -45,11 +45,12 @@ void testClock(sf::Vector2i &screen_size)
 void createGame(sf::RenderWindow& window, sf::Vector2i screen_size, int l, int s){
     SnakeModel model(screen_size, l, s);
     SnakeView view(model, screen_size);
-    sf::Clock clock;
-    sf::Time time;
+    sf::Clock clock, clock2;
+    sf::Time time, time_temp;
     std::vector <sf::Vector2f> scores;
     float length, time_score;
-    std::ifstream read("scores.txt");
+    int stop = 0;
+    std::ifstream read("../scores.txt");
     if(read.is_open()){
         while(read>>length>>time_score){
             scores.emplace_back(length, time_score);
@@ -68,18 +69,24 @@ void createGame(sf::RenderWindow& window, sf::Vector2i screen_size, int l, int s
             controller.play();
         }
         if(model.getState() == ALIVE){
-            time = clock.getElapsedTime();
-            if(time.asMilliseconds() % model.getSpeed() == 0) {
+            time_temp = clock.getElapsedTime();
+            if(time_temp.asMilliseconds() >= model.getSpeed()) {
                 window.clear();
                 view.draw(window);
                 window.display();
                 model.update();
+                clock.restart();
             }
         }
-        else if (model.getState() == DEAD){
-            window.clear();
-            view.drawEnd(window, scores, time);
-            window.display();
+        else if (model.getState() == DEAD && stop==0){
+            time_temp = clock.getElapsedTime();
+            time = clock2.getElapsedTime();
+            if(time_temp.asMilliseconds() >= 500) {
+                window.clear();
+                view.drawEnd(window, scores, time);
+                window.display();
+                stop++;
+            }
         }
     }
     if (model.getState() == DEAD){
@@ -90,7 +97,7 @@ void createGame(sf::RenderWindow& window, sf::Vector2i screen_size, int l, int s
                 return left.x > right.x;
             });
             scores.pop_back();
-        std::ofstream save("scores.txt", std::ios_base::trunc);
+        std::ofstream save("../scores.txt", std::ios_base::trunc);
         for(int i = 0; i < 10; ++i ){
             save << scores[i].x << " " << scores[i].y << std::endl;
         }
