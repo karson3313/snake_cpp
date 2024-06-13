@@ -20,6 +20,8 @@ add_executable(snake SnakeMain.cpp
         SnakeView.cpp
         SnakeView.h
         SnakeController.cpp
-        SnakeController.h)
+        SnakeController.h
+        SnakeManager.cpp
+        SnakeManager.h)
 
 target_link_libraries(snake sfml-graphics)

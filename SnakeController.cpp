@@ -1,5 +1,4 @@
 #include "SnakeController.h"
-#include <iostream>
 
 SnakeController::SnakeController(SnakeModel &m, sf::Event &e) : model(m), event(e)
 {

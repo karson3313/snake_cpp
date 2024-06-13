@@ -17,8 +17,8 @@ SnakeModel::SnakeModel(sf::Vector2i &ssize, int l, int s): screen_size(ssize)
 }
 
 void SnakeModel::debug_display() {
-    for(int row = 0; row < screen_size.y/10; row += size/10){
-        for(int col = 0; col < screen_size.x/10; col += size/10){
+    for(int row = screen_size.y/100; row < screen_size.y/10 - screen_size.y/100; row+=size/10){
+        for(int col = screen_size.x/100; col < screen_size.x/10 - screen_size.x/100; col+=size/10){
                 if(isCollision(col*10, row*10)) {
                     if(position[length-1].x == col*10 &&  position[length-1].y == row*10)
                         std::cout << "G";
@@ -73,7 +73,8 @@ void SnakeModel::update()
             return;
         }
         position.emplace_back(x,y);
-        if (!ateFood(x, y))
+        bool hungry = ateFood(x,y);
+        if (!hungry)
             position.erase(position.begin());
         else
             length++;
@@ -125,42 +126,16 @@ bool SnakeModel::ateFood(int x, int y){
     return false;
 }
 
-int SnakeModel::getSize() const
-{
-    return size;
-}
+int SnakeModel::getSize() const {return size;}
 
-int SnakeModel::getLength() const
-{
-    return length;
-}
+int SnakeModel::getLength() const {return length;}
 
-std::vector<sf::Vector2i> SnakeModel::getPosition() const
-{
-    return position;
-}
+std::vector<sf::Vector2i> SnakeModel::getPosition() const {return position;}
 
-SnakeState SnakeModel::getState() const
-{
-    return state;
-}
+SnakeState SnakeModel::getState() const {return state;}
 
-SnakeDirection SnakeModel::getDirection() const
-{
-    return direction;
-}
+int SnakeModel::getSpeed() const {return speed;}
 
-int SnakeModel::getSpeed() const
-{
-    return speed;
-}
+sf::Vector2i SnakeModel::getFoodPosition() const{return has_food;}
 
-sf::Vector2i SnakeModel::getFoodPosition() const
-{
-    return has_food;
-}
-
-int SnakeModel::getFoodEaten() const
-{
-    return food_eaten;
-}
+int SnakeModel::getFoodEaten() const {return food_eaten;}

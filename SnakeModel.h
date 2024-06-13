@@ -33,7 +33,6 @@ public:
     [[nodiscard]] std::vector<sf::Vector2i> getPosition() const;
     [[nodiscard]] sf::Vector2i getFoodPosition() const;
     [[nodiscard]] SnakeState getState() const;
-    [[nodiscard]] SnakeDirection getDirection() const;
 };
 
 

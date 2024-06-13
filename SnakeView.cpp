@@ -43,18 +43,20 @@ void SnakeView::draw(sf::RenderWindow& window)
 
 void SnakeView::drawEnd(sf::RenderWindow &window, std::vector<sf::Vector2f> &scores, sf::Time &time) {
     window.draw(back_end);
+    auto ssize = float(screen_size.x);
+    auto msize = float(model.getSize());
     text.setString("Eaten apples: " + std::to_string(int(model.getFoodEaten())));
-    text.setPosition((screen_size.x - text.getLocalBounds().width) / 3 + model.getSize()/2, model.getSize()*3.5);
+    text.setPosition((ssize - text.getLocalBounds().width) / 3 + msize/2, float(msize*3.5));
     window.draw(text);
     text.setString("Time: " + std::to_string(time.asSeconds()) + " seconds");
-    text.setPosition((screen_size.x - text.getLocalBounds().width) * 2 / 3, model.getSize()*3.5);
+    text.setPosition((ssize - text.getLocalBounds().width) * 2 / 3, float(msize*3.5));
     window.draw(text);
     for(int temp = 0; temp < 10; temp++){
         text.setString(std::to_string(int(scores[temp].x)));
-        text.setPosition((screen_size.x - text.getLocalBounds().width) / 3 + model.getSize()/2, model.getSize() * (temp + 7));
+        text.setPosition((ssize - text.getLocalBounds().width) / 3 + msize/2, msize * float(temp + 7));
         window.draw(text);
         text.setString(std::to_string(scores[temp].y));
-        text.setPosition((screen_size.x - text.getLocalBounds().width) * 2 / 3, model.getSize() * (temp + 7));
+        text.setPosition((ssize - text.getLocalBounds().width) * 2 / 3, msize * float(temp + 7));
         window.draw(text);
     }
 }

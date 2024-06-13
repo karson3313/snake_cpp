@@ -6,6 +6,8 @@
 class SnakeController {
     SnakeModel &model;
     sf::Event &event;
+    sf::Clock clock, clock2;
+    sf::Time time, time_temp;
 public:
     SnakeController(SnakeModel &m, sf::Event &e);
     void play();
