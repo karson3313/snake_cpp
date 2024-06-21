@@ -1,6 +1,7 @@
 #ifndef SNAKE_SNAKEMODEL_H
 #define SNAKE_SNAKEMODEL_H
 #include <vector>
+#include <random>
 #include <SFML/System/Vector2.hpp>
 
 enum SnakeDirection  { LEFT, RIGHT, UP, DOWN };
@@ -17,6 +18,8 @@ class SnakeModel {
     sf::Vector2i &screen_size;
     sf::Vector2i has_food;
     bool directionChanged;
+    std::random_device random;
+    std::mt19937 generator;
     bool isCollision(int x, int y);
     bool isOpposite(SnakeDirection dir);
     void placeFood();

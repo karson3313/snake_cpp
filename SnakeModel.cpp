@@ -1,8 +1,7 @@
 #include "SnakeModel.h"
 #include <iostream>
-#include <random>
 
-SnakeModel::SnakeModel(sf::Vector2i &ssize, int l, int s): screen_size(ssize)
+SnakeModel::SnakeModel(sf::Vector2i &ssize, int l, int s): screen_size(ssize), generator(random())
 {
     length = l;
     size = 40;
@@ -41,7 +40,7 @@ bool SnakeModel::isCollision(int x, int y)
         if(position[i].x == x && position[i].y == y)
             return true;
     }
-    if(x == screen_size.x/10 - size || x == screen_size.x - screen_size.x/10 || y == screen_size.y/10 - size || y == screen_size.y - screen_size.y/10)
+    if(x <= screen_size.x/10 - size || x >= screen_size.x - screen_size.x/10 || y <= screen_size.y/10 - size || y >= screen_size.y - screen_size.y/10)
         return true;
     return false;
 }
@@ -83,8 +82,6 @@ void SnakeModel::update()
 
 void SnakeModel::placeFood()
 {
-    std::random_device random;
-    std::mt19937 generator(random());
     do {
         std::uniform_int_distribution<> distribution_w(0, (screen_size.x - 2 * screen_size.x / 10 - size) / size);
         std::uniform_int_distribution<> distribution_h(0, (screen_size.y - 2 * screen_size.y / 10 - size) / size);
