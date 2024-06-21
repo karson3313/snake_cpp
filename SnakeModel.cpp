@@ -75,8 +75,10 @@ void SnakeModel::update()
         bool hungry = ateFood(x,y);
         if (!hungry)
             position.erase(position.begin());
-        else
+        else{
             length++;
+            placeFood();
+        }
     }
 }
 
@@ -115,7 +117,6 @@ void SnakeModel::turn(SnakeDirection dir) {
 bool SnakeModel::ateFood(int x, int y){
     if (x == has_food.x && y == has_food.y) {
         food_eaten++;
-        placeFood();
         if (food_eaten > 0 && food_eaten % 2 == 0 && speed >= 10)
             speed -= 10;
         return true;
